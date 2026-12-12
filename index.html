@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0c1220" />
+  <meta name="description" content="JOTGASTO: lleva tus cuentas, gastos e ingresos en un solo lugar." />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <title>JOTGASTO · Tu dinero, en orden</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <div class="app-shell">
+    <aside class="sidebar glass">
+      <a class="brand" href="#inicio" aria-label="JOTGASTO inicio">
+        <span class="brand-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="10" width="38" height="28" rx="7"/><path d="M10 17h7m14 14h7M24 17c-4 0-6 2-6 4s2 3 6 4 6 2 6 4-2 4-6 4-6-2-6-4"/><circle cx="24" cy="24" r="13"/></svg></span>
+        <span class="brand-word">JOT<span>GASTO</span></span>
+      </a>
+      <div class="side-label">MENÚ</div>
+      <nav class="nav" aria-label="Navegación principal">
+        <a class="nav-link active" href="#inicio"><span class="nav-icon">⌂</span>Resumen</a>
+        <a class="nav-link" href="#movimientos"><span class="nav-icon">↕</span>Movimientos</a>
+        <a class="nav-link" href="#estadisticas"><span class="nav-icon">▥</span>Estadísticas</a>
+        <a class="nav-link" href="#suscripciones"><span class="nav-icon">◷</span>Suscripciones</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="privacy-note"><span class="privacy-icon">✦</span><div><b>Tus datos, tuyos</b><small>Guardados en este dispositivo</small></div></div>
+        <div class="profile"><div class="avatar">J</div><div><b>Mi espacio</b><small>Finanzas personales</small></div><span class="more">···</span></div>
+      </div>
+    </aside>
+
+    <main class="main" id="inicio">
+      <header class="topbar"><div><div class="eyebrow" id="todayLabel">TU RESUMEN</div><h1>Hola, <span>¿cómo van tus cuentas?</span></h1></div><div class="top-actions"><label class="currency-picker">Moneda <select id="currency" aria-label="Moneda"><option value="COP">COP $</option><option value="USD">USD $</option><option value="EUR">EUR €</option><option value="MXN">MXN $</option></select></label><button class="primary-btn" id="openEntry"><span>＋</span> Nuevo movimiento</button></div></header>
+
+      <section class="balance-card glass"><div class="balance-orb orb-one"></div><div class="balance-orb orb-two"></div><div class="balance-content"><div class="balance-top"><div><div class="eyebrow light">BALANCE TOTAL <span class="live-dot"></span></div><div class="balance-amount" id="balanceTotal">$0</div></div><div class="balance-chip"><span>✦</span> Tu dinero, en orden</div></div><div class="balance-bottom"><div class="balance-caption">Ingresos menos gastos registrados</div><div class="balance-period" id="monthLabel">Este mes</div></div></div><div class="card-decoration">J</div></section>
+
+      <section class="metric-grid" aria-label="Resumen del mes">
+        <article class="metric glass"><div class="metric-head"><span class="metric-icon income">↙</span><span class="metric-period">ESTE MES</span><span class="metric-menu">···</span></div><div class="metric-title">Ingresos</div><div class="metric-value" id="incomeTotal">$0</div><div class="metric-foot"><span class="trend good">↗</span> <span id="incomeCount">0 movimientos</span></div></article>
+        <article class="metric glass"><div class="metric-head"><span class="metric-icon expense">↗</span><span class="metric-period">ESTE MES</span><span class="metric-menu">···</span></div><div class="metric-title">Gastos</div><div class="metric-value" id="expenseTotal">$0</div><div class="metric-foot"><span class="trend warm">↘</span> <span id="expenseCount">0 movimientos</span></div></article>
+        <article class="metric glass"><div class="metric-head"><span class="metric-icon recurring">⟳</span><span class="metric-period">AL MES</span><span class="metric-menu">···</span></div><div class="metric-title">Suscripciones</div><div class="metric-value" id="subscriptionTotal">$0</div><div class="metric-foot"><span class="sub-foot"><i></i><span id="subscriptionCount">0 activas</span></span></div></article>
+      </section>
+
+      <section class="analytics-grid" id="estadisticas">
+        <article class="panel glass chart-panel"><div class="panel-heading"><div><div class="eyebrow">ASÍ SE MUEVE TU DINERO</div><h2>Ingresos y gastos</h2></div><select id="chartRange" class="small-select" aria-label="Rango de estadísticas"><option value="6">Últimos 6 meses</option><option value="3">Últimos 3 meses</option></select></div><div class="legend"><span><i class="legend-dot violet"></i>Ingresos</span><span><i class="legend-dot cyan"></i>Gastos</span></div><div class="chart" id="trendChart" role="img" aria-label="Gráfico mensual de ingresos y gastos"></div></article>
+        <article class="panel glass category-panel"><div class="panel-heading"><div><div class="eyebrow">EN QUÉ SE VA</div><h2>Gastos por categoría</h2></div><span class="this-month">Este mes</span></div><div id="categoryChart" class="category-chart"></div><div id="categoryEmpty" class="empty-chart hidden">Agrega algunos gastos para ver tus categorías ✦</div></article>
+      </section>
+
+      <section class="lower-grid">
+        <article class="panel glass transactions-panel" id="movimientos"><div class="panel-heading"><div><div class="eyebrow">TU ACTIVIDAD</div><h2>Movimientos recientes</h2></div><a href="#movimientos" class="text-link" id="showAll">Ver todos <span>→</span></a></div><div id="transactionList" class="transaction-list"></div><div id="transactionEmpty" class="empty-state hidden"><span>✧</span><b>Tu historia empieza aquí</b><small>Agrega tu primer ingreso o gasto y aparecerá en esta lista.</small><button class="outline-btn" id="emptyAdd">＋ Agregar movimiento</button></div></article>
+        <article class="panel glass subscriptions-panel" id="suscripciones"><div class="panel-heading"><div><div class="eyebrow">PAGOS RECURRENTES</div><h2>Suscripciones</h2></div><button class="icon-add" id="openSubscription" aria-label="Agregar suscripción">＋</button></div><div class="subscription-summary"><span>Próximos cobros</span><b id="nextChargeLabel">Sin cobros pendientes</b></div><div id="subscriptionList" class="subscription-list"></div><div id="subscriptionEmpty" class="empty-state compact hidden"><span>◷</span><b>Aún no tienes suscripciones</b><small>Registra servicios y JOTGASTO anotará el gasto al llegar la fecha.</small><button class="outline-btn" id="emptySubAdd">＋ Agregar suscripción</button></div><div class="auto-note"><span>⟳</span> Los cobros se registran automáticamente al abrir JOTGASTO.</div></article>
+      </section>
+      <footer class="footer"><span>JOTGASTO <b>✦</b></span><span>Hecho para darte claridad, un movimiento a la vez.</span><button id="exportData" class="export-btn">Descargar mis datos ↗</button></footer>
+    </main>
+  </div>
+
+  <dialog id="entryDialog" class="dialog glass"><form id="entryForm" method="dialog"><div class="dialog-top"><div><div class="eyebrow">NUEVO REGISTRO</div><h2>Un movimiento más ✦</h2></div><button type="button" class="close-btn" data-close="entryDialog" aria-label="Cerrar">×</button></div><div class="type-switch"><button type="button" class="type-tab selected" data-kind="expense">↗ Gasto</button><button type="button" class="type-tab" data-kind="income">↙ Ingreso</button></div><input type="hidden" id="entryType" value="expense"/><label class="field">¿En qué consistió?<input id="entryName" maxlength="60" placeholder="Ej. Mercado, salario…" required/></label><div class="field-row"><label class="field">Valor<div class="amount-input"><span id="currencySymbol">$</span><input id="entryAmount" type="number" min="1" step="1" placeholder="0" required/></div></label><label class="field">Categoría<select id="entryCategory"></select></label></div><label class="field">Fecha<input id="entryDate" type="date" required/></label><button class="primary-btn full-btn" type="submit">Guardar movimiento <span>→</span></button></form></dialog>
+
+  <dialog id="subscriptionDialog" class="dialog glass"><form id="subscriptionForm" method="dialog"><div class="dialog-top"><div><div class="eyebrow">GASTO RECURRENTE</div><h2>Una suscripción nueva</h2></div><button type="button" class="close-btn" data-close="subscriptionDialog" aria-label="Cerrar">×</button></div><label class="field">Nombre del servicio<input id="subName" maxlength="50" placeholder="Ej. Música, almacenamiento…" required/></label><div class="field-row"><label class="field">Valor<div class="amount-input"><span class="currency-symbol">$</span><input id="subAmount" type="number" min="1" step="1" placeholder="0" required/></div></label><label class="field">Frecuencia<select id="subFrequency"><option value="monthly">Cada mes</option><option value="weekly">Cada semana</option><option value="yearly">Cada año</option></select></label></div><label class="field">Próxima fecha de cobro<input id="subDate" type="date" required/></label><p class="form-hint">El gasto se añadirá a tus movimientos cuando abras la app en la fecha de cobro.</p><button class="primary-btn full-btn" type="submit">Guardar suscripción <span>→</span></button></form></dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
+
