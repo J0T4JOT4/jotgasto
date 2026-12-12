@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "JOTGASTO · Tu dinero, en orden",
+  "short_name": "JOTGASTO",
+  "description": "Registra ingresos, gastos y suscripciones desde tu dispositivo.",
+  "lang": "es-CO",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b101b",
+  "theme_color": "#0c1220",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
+
