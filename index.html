@@ -5,7 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#0c1220" />
   <meta name="description" content="JOTGASTO: lleva tus cuentas, gastos e ingresos en un solo lugar." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="JOTGASTO" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="manifest.webmanifest" />
   <title>JOTGASTO · Tu dinero, en orden</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -50,7 +54,7 @@
         <article class="panel glass transactions-panel" id="movimientos"><div class="panel-heading"><div><div class="eyebrow">TU ACTIVIDAD</div><h2>Movimientos recientes</h2></div><a href="#movimientos" class="text-link" id="showAll">Ver todos <span>→</span></a></div><div id="transactionList" class="transaction-list"></div><div id="transactionEmpty" class="empty-state hidden"><span>✧</span><b>Tu historia empieza aquí</b><small>Agrega tu primer ingreso o gasto y aparecerá en esta lista.</small><button class="outline-btn" id="emptyAdd">＋ Agregar movimiento</button></div></article>
         <article class="panel glass subscriptions-panel" id="suscripciones"><div class="panel-heading"><div><div class="eyebrow">PAGOS RECURRENTES</div><h2>Suscripciones</h2></div><button class="icon-add" id="openSubscription" aria-label="Agregar suscripción">＋</button></div><div class="subscription-summary"><span>Próximos cobros</span><b id="nextChargeLabel">Sin cobros pendientes</b></div><div id="subscriptionList" class="subscription-list"></div><div id="subscriptionEmpty" class="empty-state compact hidden"><span>◷</span><b>Aún no tienes suscripciones</b><small>Registra servicios y JOTGASTO anotará el gasto al llegar la fecha.</small><button class="outline-btn" id="emptySubAdd">＋ Agregar suscripción</button></div><div class="auto-note"><span>⟳</span> Los cobros se registran automáticamente al abrir JOTGASTO.</div></article>
       </section>
-      <footer class="footer"><span>JOTGASTO <b>✦</b></span><span>Hecho para darte claridad, un movimiento a la vez.</span><button id="exportData" class="export-btn">Descargar mis datos ↗</button></footer>
+      <footer class="footer"><span>JOTGASTO <b>✦</b></span><span>Hecho para darte claridad, un movimiento a la vez.</span><span id="offlineState" class="offline-state">Preparando modo sin conexión…</span><button id="exportData" class="export-btn">Descargar mis datos ↗</button></footer>
     </main>
   </div>
 
